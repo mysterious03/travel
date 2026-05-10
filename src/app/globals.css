@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-600: #4F46E5;
+    --brand-500: #6366F1;
+    --brand-100: #E0E7FF;
+    --brand-50:  #EEF2FF;
+    --surface:   #FFFFFF;
+    --surface-2: #F8FAFC;
+    --surface-3: #F1F5F9;
+    --text-1:    #0F172A;
+    --text-2:    #475569;
+    --text-3:    #94A3B8;
+    --border:    #E2E8F0;
+    --border-2:  #CBD5E1;
+    --success:   #059669;
+    --warning:   #D97706;
+    --danger:    #DC2626;
+
+    --background: var(--surface-2);
+    --foreground: var(--text-1);
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --brand-600: #6366F1;
+    --brand-500: #818CF8;
+    --brand-100: #3730A3;
+    --brand-50:  #312E81;
+    --surface:   #0F172A;
+    --surface-2: #1E293B;
+    --surface-3: #263348;
+    --text-1:    #F1F5F9;
+    --text-2:    #94A3B8;
+    --text-3:    #64748B;
+    --border:    #334155;
+    --border-2:  #475569;
+    
+    --background: var(--surface-2);
+    --foreground: var(--text-1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-[8px] font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply bg-[var(--brand-600)] text-white hover:bg-[var(--brand-500)] hover:-translate-y-[2px] shadow-sm;
+  }
+  .btn-ghost {
+    @apply text-[var(--brand-600)] hover:bg-[var(--brand-50)];
+  }
+  .input-field {
+    @apply w-full px-4 py-2 bg-[var(--surface-3)] border border-[var(--border)] rounded-[8px] outline-none text-[var(--text-1)] placeholder:text-[var(--text-3)] transition-colors focus:border-[var(--brand-600)] focus:ring-[3px] focus:ring-[rgba(79,70,229,0.25)];
+  }
+  .card {
+    @apply bg-[var(--surface)] rounded-[14px] border border-[var(--border)] shadow-[0_1px_3px_rgba(15,23,42,0.06),0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden;
+  }
+  .glass {
+    @apply backdrop-blur-[12px] bg-white/70 border border-white/50 dark:bg-black/50 dark:border-white/10;
+  }
+}
